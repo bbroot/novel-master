@@ -2,6 +2,10 @@
 name: novel-master
 version: 2.1.0
 description: 出版级中文长篇小说全流程创作技能包。当用户要求写小说、创作故事、分章节写作、连续剧情、章节悬念、长篇小说时触发。覆盖从世界观设定、人物塑造、大纲规划、分章撰写到伏笔管理、质量控制的全链路。
+display_name: "中文小说创作大师"
+display_name_en: "Novel Master"
+description_zh: "出版级中文长篇小说全流程创作技能包，覆盖世界观设定、人物塑造、大纲规划、分章撰写、伏笔管理与质量控制。"
+description_en: "A full-workflow skill for publication-quality Chinese long-form fiction: worldbuilding, character design, outlining, chapter drafting, foreshadowing management and quality control."
 ---
 
 # novel-master
