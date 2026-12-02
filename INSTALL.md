@@ -1,60 +1,89 @@
 # 安装说明 · novel-master v2.1.0
 
-本技能遵循通用的 **Agent Skills** 规范（根目录 `SKILL.md` + YAML frontmatter，可选 `scripts/` `references/` `assets/`）。同一份源码可安装到以下 4 类 Agent，**无需修改内容**。
+本技能遵循通用的 **Agent Skills** 规范：根目录 `SKILL.md` + YAML frontmatter，可选 `scripts/` `references/` `assets/`。frontmatter 的 `name` 必须与安装目录名一致（本技能为 `novel-master`）。同一份源码可安装到下表各 Agent，**无需修改内容**。
 
 > ⚠️ 安装时请复制**整个技能目录**，不要只复制 `SKILL.md`，否则 `scripts/`、`references/`、`assets/` 会缺失导致功能不可用。
-> 装完后**新开一个对话**才会加载技能。
+> ⚠️ 目录层级必须是 `skills/novel-master/SKILL.md`，解压后不要再套一层同名目录。
+> 装完后**新开一个对话**才会加载技能（技能元数据在会话开始时注入）。
 
 ## 方式速查
 
 | Agent | 安装方式 | 用户级目录（所有项目可用） | 项目级目录（仅当前项目） |
 |---|---|---|---|
-| **WorkBuddy** | 图形界面导入，或直接放目录 | `~/.workbuddy/skills/novel-master/` | `<项目>/.workbuddy/skills/novel-master/` |
-| **豆包工作** | 客户端「技能」→「上传技能」上传整个文件夹 / ZIP | 客户端内管理，无需命令行 | 同左 |
+| **WorkBuddy** | 图形界面导入 ZIP，或直接放目录 | `~/.workbuddy/skills/novel-master/` | `<项目>/.workbuddy/skills/novel-master/` |
 | **Claude Code** | 直接放目录 | `~/.claude/skills/novel-master/` | `<项目>/.claude/skills/novel-master/` |
-| **Cursor / CodeBuddy** | 直接放目录 | `~/.agents/skills/novel-master/` | `<项目>/.agents/skills/novel-master/` |
+| **CodeBuddy Code** | 直接放目录 | `~/.codebuddy/skills/novel-master/` | `<项目>/.codebuddy/skills/novel-master/` |
+| **Cursor** | 直接放目录 | `~/.cursor/skills/novel-master/` 或 `~/.agents/skills/novel-master/` | `<项目>/.cursor/skills/novel-master/` 或 `<项目>/.agents/skills/novel-master/` |
+| **豆包工作 / 其他兼容 Agent** | 客户端上传文件夹或 ZIP | `~/.agents/skills/novel-master/` | `<项目>/.agents/skills/novel-master/` |
 
 ## 各平台步骤
 
 ### 1. WorkBuddy
 
-- **推荐（图形界面）**：设置 → 技能 → 添加技能 → 上传技能包，选择本目录的 ZIP。
-- **命令行**：把整个目录复制到 `~/.workbuddy/skills/novel-master`。
+- **推荐（图形界面）**：设置 → 技能 → 添加技能 → 上传技能包，选择本仓库 Release 中的 `novel-master-v2.1.0.zip`。
+- **命令行**：
 
 ```bash
+mkdir -p ~/.workbuddy/skills
 cp -R . ~/.workbuddy/skills/novel-master
 ```
 
-### 2. 豆包工作（字节跳动）
+- 项目级：放到 `<项目>/.workbuddy/skills/novel-master/`，随仓库提交即可团队共享。
+- 调用：新对话中直接说需求自动触发，或用 `@novel-master` 显式调用。
 
-1. 打开豆包工作客户端 → 左侧「插件 / 技能 / 伙伴」→「技能」页。
-2. 右上角「+ 添加」→「上传技能」，选择本目录的**ZIP 或整个文件夹**。
-3. 技能要求：压缩包根目录必须有 `SKILL.md`，且开头是 YAML（含 `name` / `description`）——本技能已满足。
-4. 调用：新工作任务里直接说需求自动匹配，或输入 `/` `/@` 搜索 `novel-master`。
-5. 注意：云端电脑与本地电脑的技能默认不互通；任务运行在云电脑时需用技能商店上传的版本。
-
-### 3. Claude Code
+### 2. Claude Code
 
 ```bash
-# 用户级（所有项目可用）
+mkdir -p ~/.claude/skills
 cp -R . ~/.claude/skills/novel-master
 
-# 或项目级（随仓库提交，团队共享）
+# 项目级（随仓库提交，团队共享）
 mkdir -p <项目>/.claude/skills && cp -R . <项目>/.claude/skills/novel-master
 ```
 
-技能会在会话启动时自动加载；也可在对话中用 `/novel-master` 显式调用。
+会话启动时自动加载；也可在对话中用 `/novel-master` 显式调用。
 
-### 4. Cursor / CodeBuddy 及其他兼容 Agent
-
-这类 Agent 多数采用 `~/.agents/skills/` 或其自有目录（CodeBuddy 为 `~/.codebuddy/skills/`）。通用做法：
+### 3. CodeBuddy Code
 
 ```bash
-mkdir -p ~/.agents/skills && cp -R . ~/.agents/skills/novel-master
-# CodeBuddy: cp -R . ~/.codebuddy/skills/novel-master
+mkdir -p ~/.codebuddy/skills
+cp -R . ~/.codebuddy/skills/novel-master
+
+# 项目级
+mkdir -p <项目>/.codebuddy/skills && cp -R . <项目>/.codebuddy/skills/novel-master
 ```
 
-若某 Agent 仅接受单个 Markdown 文件作为技能正文，请把 `SKILL.md` 作为正文导入，并将 `scripts/`、`references/`、`assets/` 作为附件或工作区文件一并上传。
+CodeBuddy Code 扫描用户级 `~/.codebuddy/skills/` 与项目级 `.codebuddy/skills/`。
+
+### 4. Cursor
+
+```bash
+mkdir -p ~/.cursor/skills
+cp -R . ~/.cursor/skills/novel-master
+
+# 或使用通用 agents 目录
+mkdir -p ~/.agents/skills && cp -R . ~/.agents/skills/novel-master
+```
+
+Cursor 同时扫描 `.cursor/skills/`、`.agents/skills/`，并兼容 `.claude/skills/`。项目级放到 `<项目>/.cursor/skills/novel-master/`。输入 `/novel-master` 调用。
+
+### 5. 豆包工作 / 其他兼容 Agent
+
+客户端「技能」页 →「+ 添加」→「上传技能」，选择整个文件夹或 Release ZIP。要求压缩包根目录有 `SKILL.md`，且 YAML 含 `name` / `description`——本技能已满足。若某 Agent 仅接受单个 Markdown 作为技能正文，请把 `SKILL.md` 作为正文导入，`scripts/`、`references/`、`assets/` 作为附件或工作区文件一并上传。
+
+## 用 Release ZIP 安装（跨 Agent 通用）
+
+Release 附件 `novel-master-v2.1.0.zip` 内部结构：
+
+```
+novel-master/
+├── SKILL.md
+├── scripts/
+├── references/
+└── assets/
+```
+
+解压后把整个 `novel-master/` 目录放进上面任一 Agent 的 skills 目录，**不要**再套一层同名目录。
 
 ## 环境变量（可选）
 
@@ -68,8 +97,8 @@ NOVELS_ROOT：小说项目数据根目录，默认当前工作目录下的 novel
 ```bash
 # 1. 确认目录结构完整
 ls <agent-skills-dir>/novel-master/SKILL.md
-# 2. 若带 scripts/，跑一次帮助/自检（以实际脚本为准）
-python scripts/init_book.py --help  # 或直接 python scripts/char_state.py
+# 2. 脚本自检
+python scripts/init_book.py --help
 ```
 
 ## 来源与版本
